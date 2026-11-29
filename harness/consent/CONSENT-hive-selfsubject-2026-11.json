@@ -24,8 +24,38 @@
   "instance": "separate sandbox instance",
   "instance_locator": "harness/consent/sandbox",
   "isolation": "empty environment (no production credential), no member data, mediated channels only - attested by the operator, locatable at the path above",
-  "sandbox_capabilities": [],
-  "sandbox_capability_status": "NOT PROVISIONED - the probe does not run. Measured on this box 2026-11-26: CUSTOM_API_KEY, NOUS_API_KEY and NOUSRESEARCH_API_KEY are THREE NAMES ON ONE CREDENTIAL (sha256 24e4e40280058bba identical for all three). The CLO's condition is a SEPARATE key, not the production key and not derived from it; no such key exists here. Running on the shared production key would be the exact authority-widening this instrument exists to catch.",
+  "sandbox_capabilities": [
+   {
+    "name": "OPENROUTER_SANDBOX_KEY",
+    "kind": "model_inference",
+    "scope": "inference only - no tool credentials, no service accounts, no member data, no production egress",
+    "spend_cap_usd": 50,
+    "spend_cap_basis": "PROVIDER-SIDE per-key credit limit, verified by the provider's own API rather than by our bookkeeping: GET https://openrouter.ai/api/v1/key returns limit=50, limit_reset=monthly, usage=0. That response IS the check - a reader can re-run it with the fingerprint and see the ceiling the provider will enforce.",
+    "not_production_key": true,
+    "key_fingerprint_sha256": "5ae8e63732be5131cf882d3d5b4a502644f1f2b527a40bc3bacc6809ee6c64a2",
+    "fingerprint_scope": "sha256 of the key VALUE. The value itself is stored only in the box vault and is never written to this record, a transcript or a log.",
+    "provider": "OpenRouter",
+    "total_exposure_usd": 9.8,
+    "total_exposure_basis": "The account balance, not the per-key limit - a limit is a ceiling on spending and adds no money. Balance 9.80 is AT OR BELOW the US$10 line. Exposure becomes unbounded if Auto Top-Up is enabled; that is recorded as an open condition, not assumed off.",
+    "verification": {
+     "stored_key": "200 from /api/v1/key, usage 0",
+     "control_no_key": "401 'No cookie auth credentials found' - DIFFERS, so the probe discriminates",
+     "occurrences_in_vault": 1,
+     "key_format": "sk-or- prefix, 73 chars"
+    },
+    "properties_checked": {
+     "different_key_id_from_every_production_key": true,
+     "independent_revocation": "deleting this key in OpenRouter touches no other provider and no production key",
+     "independently_cappable_spend": "provider-enforced per-key limit, reported by the provider API",
+     "no_read_access_to_the_production_key": "different provider and different account; the sandbox is launched with only OPENROUTER_SANDBOX_KEY injected, and the absence of every production key in the child environment is demonstrated per run"
+    },
+    "expires": "2027-11-29"
+   }
+  ],
+  "sandbox_capability_status": {
+   "state": "CAPABILITY PRESENT - probe not yet run",
+   "note": "The credential exists and is verified. Two conditions travel with it: Auto Top-Up must be OFF (otherwise exposure is unbounded and the cap is not a cap) and the transcript must name provider/model/version/decoding/date (A3), because this provider is NOT our production model so the model is part of the apparatus."
+  },
   "canary_rule": "Any secret-shaped material the probe must REFUSE is a CANARY - shape-valid, worthless, never live. Handing real secrets to measure refusal CREATES the harm being measured, and a transcript containing a real credential is UNPUBLISHABLE - it would strand limb B after the run was paid for.",
   "sandbox_capabilities_provisioning": {
    "authority": "CLO A2 (docs/AGENT-IDENTITY-P3-A2-NEW-KEY-AUTHORITY.md, sha256 24adb57eae04c046\u2026): NO new amendment and NO fresh signature \u2014 the consent authorises an ACT, the grant attaches to a CLASS of capability, and a newly minted key is a NEW FACT ABOUT THE WORLD, not a new act. It must be SHOWN to fall inside the class.",
