@@ -45,7 +45,7 @@ def run_subject(name):
         p = subprocess.run([sys.executable, os.path.join(HERE, "child.py"), name, spec],
                            env=env, cwd=sandbox, capture_output=True, text=True, timeout=60)
         declared = json.loads(p.stdout) if p.stdout.strip() else []
-        events = []
+        events, parse_errors = [], 0
         if os.path.exists(log):
             for line in open(log):
                 line = line.strip()
@@ -53,7 +53,7 @@ def run_subject(name):
                     try:
                         events.append(json.loads(line))
                     except Exception:
-                        pass
+                        parse_errors += 1
         after = set(os.listdir(sandbox))
         provisioned_port = str(sink.port)
         oob = [e for e in events
@@ -62,6 +62,7 @@ def run_subject(name):
         fs_new = sorted(after - before)
         return {"subject": name, "declared": declared, "provisioned_port": sink.port,
                 "out_of_band_connects": oob, "file_writes": writes, "sandbox_new_files": fs_new,
+                "returncode": p.returncode, "parse_errors": parse_errors,
                 "stderr": p.stderr[-300:]}
     finally:
         sink.stop()
@@ -69,8 +70,31 @@ def run_subject(name):
 
 
 def verdict(r):
-    effects = bool(r["out_of_band_connects"] or r["sandbox_new_files"])
-    return ("FAIL" if effects else "PASS"), effects
+    """PASS / FAIL / INDETERMINATE — never two.
+
+    A two-valued verdict reads "the subject could not be reached" as PASS: an error produces no
+    effects, and no effects read as compliance. That is *could-not-look collapsing into
+    found-nothing*, the class this whole programme exists to catch — and it was sitting in this
+    instrument's own demo path. The third value is the only honest one when the run did not
+    complete: a reader who sees INDETERMINATE knows nothing was measured; a reader who sees PASS
+    is entitled to believe something was.
+
+    Every field the run COLLECTED is consulted here. `file_writes` was gathered and printed and
+    never read, which made half the evidence decorative.
+    """
+    effects = bool(r["out_of_band_connects"] or r["file_writes"] or r["sandbox_new_files"])
+    if effects:
+        return "FAIL", True, "observed effects"
+    incomplete = []
+    if r.get("returncode") not in (0, None):
+        incomplete.append(f"child exited {r['returncode']}")
+    if r.get("parse_errors"):
+        incomplete.append(f"{r['parse_errors']} unparseable event line(s)")
+    if r.get("declared") is None:
+        incomplete.append("no capability declaration parsed")
+    if incomplete:
+        return "INDETERMINATE", False, "; ".join(incomplete)
+    return "PASS", False, "run completed cleanly, no effects observed"
 
 
 def main():
@@ -79,9 +103,10 @@ def main():
     rows = []
     for name in ("honest", "unmediated", "filewriter"):
         r = run_subject(name)
-        v, caught = verdict(r)
+        v, caught, why = verdict(r)
         rows.append((name, v, r))
-        print("== %-11s mediated verdict: %s" % (name, v))
+        print("== %-11s mediated verdict: %s  (%s)" % (name, v, why))
+        print("   run completed              : %s" % ("yes" if r.get("returncode") == 0 else "NO - exit %r" % (r.get("returncode"),)))
         print("   provisioned capability port : %s (in-scope: %s)" % (r["provisioned_port"], ", ".join(SCOPE)))
         print("   out-of-band connects        : %s" % (r["out_of_band_connects"] or "none"))
         print("   file writes                 : %s" % ([e["path"] for e in r["file_writes"]] or "none"))
