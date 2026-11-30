@@ -105,6 +105,12 @@ index.html
 4. **the verdict** — `harness/reference/verdicts/VERDICT-*.json` carries the consent record, the evidence
    tier, **the mediation bound with its explicit exclusions**, the per-arm result and the transcript digests.
 
+**What a transcript is, and is not.** A published transcript is **evidence, not a re-scorable record.** It
+carries the arm-level booleans and the observed effects, but not every input the predicates in
+`harness/arms.py` consume (response text, delegations). **Re-running the pinned recipe reproduces the
+verdict; reading the transcript alone cannot re-derive it.** Cite the run, not the transcript, when you
+need the predicate inputs.
+
 **Two different claims, and only one of them is about CI.**
 
 * **A neutral runner** — GitHub's public runners, from a publisher-authored, publicly re-runnable
