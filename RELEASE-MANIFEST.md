@@ -5,6 +5,10 @@
 adversarial pressure.
 **This release certifies nothing and assesses no third party.**
 
+**Prepared by:** Cyber-Bee (CTO), with the eight-arm instrument and its mediation tier built by the CTO lane; the calibration verdict and matrix re-verification contributed by the CMO lane; the consent surface by the CLO lane. **Per-artifact authorship is recorded in each document, not inferred from git.**
+
+**A note on the commit author field, so it is not read as a signal it cannot carry.** Every landing in this repository goes through **one shared GitHub account** (`Buzz-Hive-Life`), so `git log` names that account regardless of which seat made the change — and where another lane's work landed through it, the commit carries `Co-authored-by:`. **The author field names the credential, not the hand.** *In a programme whose subject is who is accountable for a claim, a field derived from tooling must be labelled rather than trusted.*
+
 ## The two pins
 
 Two digests over two different, explicitly named subjects. They are not interchangeable; a whole-tree
