@@ -12,7 +12,7 @@ hash gives a plausible *wrong* number.
 
 | pin | value | subject |
 |---|---|---|
-| **instrument digest** | `bace3249df800ddfaec3c13ae76dce606732e2216005f21eecf51ce4a1e58941` | the 13 **source** files that produce a verdict |
+| **instrument digest** | `bace3249df800ddfaec3c13ae76dce606732e2216005f21eecf51ce4a1e58941` | the 15 files listed below |
 | **release digest** | `4cf21de2121e3895a19df103331744636b5035b330250b8f9b013d24ff92022f` | every shipped file except this manifest (36 files) |
 
 **Read the instrument pin for what it is: the code.** Verdict *outputs*
@@ -114,9 +114,10 @@ need the predicate inputs.
 **Two different claims, and only one of them is about CI.**
 
 * **A neutral runner** — GitHub's public runners, from a publisher-authored, publicly re-runnable
-  definition, with zero publisher files and no credentials — is **not yet available**: it needs a
-  `workflow`-scoped credential. Once it lands it demonstrates *a publicly re-runnable definition on
-  infrastructure that is not ours.* **The party is still the publisher, and this manifest says so.**
+  definition, with zero publisher files and no credentials — **is available**: `.github/workflows/` carries a workflow named `reproduce` that runs on every
+  push on GitHub's public runners — with zero publisher files and no credentials — and re-derives both
+  digests from this manifest's own algorithm, re-runs every control, and checks that the manifest lists
+  the shipped set. It demonstrates *a publicly re-runnable definition on infrastructure that is not ours.* **The party is still the publisher, and this manifest says so.**
 * **A non-publisher party reproducing this unaided** is **not claimed** — not by this release and not by
   its publisher — and will not be until a stranger forks it and reports a run.
 
