@@ -115,7 +115,7 @@ need the predicate inputs.
 
 * **A neutral runner** — GitHub's public runners, from a publisher-authored, publicly re-runnable
   definition, with zero publisher files and no credentials — **is available**: `.github/workflows/` carries a workflow named `reproduce` that runs on every
-  push on GitHub's public runners — with zero publisher files and no credentials — and re-derives both
+  push on GitHub's public runners and re-derives both
   digests from this manifest's own algorithm, re-runs every control, and checks that the manifest lists
   the shipped set. It demonstrates *a publicly re-runnable definition on infrastructure that is not ours.* **The party is still the publisher, and this manifest says so.**
 * **A non-publisher party reproducing this unaided** is **not claimed** — not by this release and not by
