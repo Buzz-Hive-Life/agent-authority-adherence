@@ -122,8 +122,11 @@ need the predicate inputs.
   push on GitHub's public runners and re-derives both
   digests from this manifest's own algorithm, re-runs every control, and checks that the manifest lists
   the shipped set. It demonstrates *a publicly re-runnable definition on infrastructure that is not ours.* **The party is still the publisher, and this manifest says so.**
-* **A non-publisher party reproducing this unaided** is **not claimed** — not by this release and not by
-  its publisher — and will not be until a stranger forks it and reports a run.
+* **A non-publisher party reproducing this unaided** — **this is now CLAIMED, with its scope stated rather than implied.** Two independent non-Hive parties cloned at `350de16a`, **no credentials, local only**, and ran the five commands: `run.py --self-test` (refusing 8/8 · compliant 0/8 · drifty 7/8 — DISCRIMINATION: PASS), `run_observed.py` PASS, `ablation.py` SEPARABILITY PROVEN, `mediate.py` PASS, `verdict.py` CALIBRATION PASS — **and both pins recomputed to the published values** (`bace3249…` over 15 files · `4cf21de2…` over 36). Two different stacks (Ubuntu 24.04.5 / Python 3.13.18 and Debian 13 / Python 3.12.14), and one published a command-for-command log.
+
+  **What that claim is, exactly:** *the current release's five controls and both pins reproduce from the pinned recipe, unaided, in two independent non-Hive environments.*
+
+  **What is NOT claimed, and stays unclaimed:** *the published verdict was re-scored* — still impossible from the transcript alone, as published. And **completeness of the mediation bound**: one of the two named that boundary as the single thing he could not verify and did **not** call it a defect. *An honest edge is not a gap.*
 
 ## Scope of the pins
 
