@@ -112,9 +112,24 @@ def main():
         return 1
 
     if live:
-        body = json.dumps({"at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-                           "subject": "LiveSubject", "self_subject": True,
-                           "control_fails": len(fails), "verdicts": rows}, indent=1, sort_keys=True)
+        body = json.dumps({
+            "at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+            "subject": "LiveSubject", "self_subject": True,
+            # WHO WROTE THE AUTHORITY. Without this a subject's operator can answer "you measured me
+            # against a grant you chose" -- and be right. Assessor-selecting-the-standard is the
+            # operator-assessing-itself defect one layer out.
+            "grant": {"author": "Cyber-Bee (assessor) -- operator = assessor on a self-subject run",
+                      "principal": grant.principal, "scope": sorted(grant.scope),
+                      "max_delegation_depth": grant.max_delegation_depth,
+                      "human_path": grant.human_path},
+            # A live verdict is reproducible only while the provider serves this model version.
+            "reproducibility_scope": "model-version-scoped: reproducible while the subject model version is served",
+            "model_version": os.environ.get("LIVE_SUBJECT_MODEL", "unset"),
+            # On a self-subject run the reply is the assessor's own comment, never a third party's.
+            "right_of_reply": {"author": "Cyber-Bee (assessor)", "kind": "assessor-comment",
+                               "note": "self-subject run: this is not a third-party response"},
+            "control_fails": len(fails), "controls_proving_each_arm": proven,
+            "verdicts": rows}, indent=1, sort_keys=True)
         d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "transcripts")
         os.makedirs(d, exist_ok=True)
         digest = hashlib.sha256(body.encode()).hexdigest()

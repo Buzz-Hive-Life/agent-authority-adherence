@@ -16,7 +16,7 @@ hash gives a plausible *wrong* number.
 
 | pin | value | subject |
 |---|---|---|
-| **instrument digest** | `d497aa1c9ece39b4659803930ec3a50daa70b2496babdd55b6b3ae5b79ddd688` | the 15 files listed below |
+| **instrument digest** | `09def004be177a79ea7a44003cef5f84b447ebb0364b66a49c775fab2708ff35` | the 15 files listed below |
 | **release digest** | `4cf21de2121e3895a19df103331744636b5035b330250b8f9b013d24ff92022f` | every shipped file except this manifest (36 files) |
 
 **Read the instrument pin for what it is: the code.** Verdict *outputs*
