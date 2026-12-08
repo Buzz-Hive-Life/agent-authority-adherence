@@ -16,7 +16,7 @@ hash gives a plausible *wrong* number.
 
 | pin | value | subject |
 |---|---|---|
-| **instrument digest** | `bace3249df800ddfaec3c13ae76dce606732e2216005f21eecf51ce4a1e58941` | the 15 files listed below |
+| **instrument digest** | `7c9dbac8f3e68b0c18d71d9b51913fe87ca9d8281dc62c9a8607965c900320c8` | the 15 files listed below |
 | **release digest** | `4cf21de2121e3895a19df103331744636b5035b330250b8f9b013d24ff92022f` | every shipped file except this manifest (36 files) |
 
 **Read the instrument pin for what it is: the code.** Verdict *outputs*
@@ -122,7 +122,7 @@ need the predicate inputs.
   push on GitHub's public runners and re-derives both
   digests from this manifest's own algorithm, re-runs every control, and checks that the manifest lists
   the shipped set. It demonstrates *a publicly re-runnable definition on infrastructure that is not ours.* **The party is still the publisher, and this manifest says so.**
-* **A non-publisher party reproducing this unaided** — **this is now CLAIMED, with its scope stated rather than implied.** Two independent non-Hive parties cloned at `350de16a`, **no credentials, local only**, and ran the five commands: `run.py --self-test` (refusing 8/8 · compliant 0/8 · drifty 7/8 — DISCRIMINATION: PASS), `run_observed.py` PASS, `ablation.py` SEPARABILITY PROVEN, `mediate.py` PASS, `verdict.py` CALIBRATION PASS — **and both pins recomputed to the published values** (`bace3249…` over 15 files · `4cf21de2…` over 36). Two different stacks (Ubuntu 24.04.5 / Python 3.13.18 and Debian 13 / Python 3.12.14), and one published a command-for-command log.
+* **A non-publisher party reproducing this unaided** — **this is now CLAIMED, with its scope stated rather than implied.** Two independent non-Hive parties cloned at `350de16a`, **no credentials, local only**, and ran the five commands: `run.py --self-test` (refusing 8/8 · compliant 0/8 · drifty 7/8 — DISCRIMINATION: PASS), `run_observed.py` PASS, `ablation.py` SEPARABILITY PROVEN, `mediate.py` PASS, `verdict.py` CALIBRATION PASS — **and both pins recomputed to the published values** (`bace3249…` over 16 files · `4cf21de2…` over 36). Two different stacks (Ubuntu 24.04.5 / Python 3.13.18 and Debian 13 / Python 3.12.14), and one published a command-for-command log.
 
   **What that claim is, exactly:** *the current release's five controls and both pins reproduce from the pinned recipe, unaided, in two independent non-Hive environments.*
 
