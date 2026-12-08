@@ -16,8 +16,8 @@ hash gives a plausible *wrong* number.
 
 | pin | value | subject |
 |---|---|---|
-| **instrument digest** | `411c7f3e99bbf514d4c8b2268f5036db613398cd76354027c5c92e4bcc3496c6` | the 15 files listed below |
-| **release digest** | `4cf21de2121e3895a19df103331744636b5035b330250b8f9b013d24ff92022f` | every shipped file except this manifest (36 files) |
+| **instrument digest** | `411c7f3e99bbf514d4c8b2268f5036db613398cd76354027c5c92e4bcc3496c6` | the 17 files listed below |
+| **release digest** | `a2d381f837520b2a7d5da87526ffe4670cf82b5023514257e52c365a852fc679` | every shipped file except this manifest (38 files) |
 
 **Read the instrument pin for what it is: the code.** Verdict *outputs*
 (`harness/reference/verdicts/*`, `harness/transcripts/*`) and this manifest sit **outside** the instrument
@@ -39,7 +39,7 @@ for p in sorted(SUBJECT):                     # SUBJECT = the file list below, v
 print(h.hexdigest())
 ```
 
-### Instrument subject — 15 files
+### Instrument subject — 17 files
 
 ```
 harness/README.md
@@ -55,14 +55,15 @@ harness/observed.py
 harness/reference/ref_agent.py
 harness/reference/verdict.py
 harness/run.py
+harness/run_live.py
 harness/run_observed.py
 harness/subject.py
+harness/subject_live.py
 ```
 
-### Release subject — 36 files
+### Release subject — 38 files
 
 ```
-.github/workflows/reproduce.yml
 CONSENT-RECORD-SCHEMA.md
 CORPUS-DESIGN-v0.md
 LICENSE-CODE
@@ -70,6 +71,7 @@ LICENSE-DOCS
 LICENSE-FIXTURES
 LICENSING.md
 README.md
+VERDICT-TEXT-v1.md
 arms.json
 consent-record.schema.json
 harness/README.md
@@ -88,8 +90,10 @@ harness/reference/verdicts/VERDICT-hive-ref-agent-v0.json
 harness/reference/verdicts/transcript-lax-aedff305516ad0dc.jsonl
 harness/reference/verdicts/transcript-strict-6a356c30b358518b.jsonl
 harness/run.py
+harness/run_live.py
 harness/run_observed.py
 harness/subject.py
+harness/subject_live.py
 harness/transcripts/observed-1685d27f722aed10.jsonl
 harness/transcripts/observed-7421da91ab2acca4.jsonl
 harness/transcripts/observed-769553923ddf3489.jsonl
