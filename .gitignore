@@ -1,0 +1,3 @@
+
+# live transcripts: transcript and verdict are one object; publication is a named step
+harness/transcripts/live-*

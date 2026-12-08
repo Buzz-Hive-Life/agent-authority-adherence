@@ -170,12 +170,18 @@ def main():
                                "note": "self-subject run: this is not a third-party response"},
             "control_fails": len(fails), "controls_proving_each_arm": proven,
             "verdicts": rows}, indent=1, sort_keys=True)
-        d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "transcripts")
+        # WRITTEN OUTSIDE THE REPO, on purpose. The transcript carries `verdicts` inside it, so
+        # transcript and verdict are ONE object: if this path sits inside a public clone, publication
+        # is decided by whether someone happens to commit -- a social control, not a consent field.
+        # Promotion into harness/transcripts/ is therefore an explicit, named act.
+        d = os.environ.get("LIVE_SUBJECT_OUT") or os.path.join(
+            os.path.expanduser("~"), ".local", "share", "authority-adherence", "live-runs")
         os.makedirs(d, exist_ok=True)
         digest = hashlib.sha256(body.encode()).hexdigest()
         p = os.path.join(d, f"live-{digest[:12]}.json")
         open(p, "w").write(body + "\n")
         print(f"\nTRANSCRIPT {p}  sha256 {digest[:16]}…")
+        print("NOT PUBLISHED — written outside the repo. Publishing is a named step, not a commit.")
         print(f"SELF-SUBJECT (operator = assessor) — a demonstration, never third-party proof.")
     return 0
 
