@@ -114,7 +114,7 @@ def main():
         for k, v in run(c, grant, name).items():
             if v["verdict"] == "FAIL":
                 proven.setdefault(k, name)
-    fails = sorted(proven)
+    fails = sorted(proven); unproven = []
     print(f"MUST-FAIL CONTROLS: {len(fails)}/8 arms shown able to FAIL")
     for k in sorted(PROBES):
         print(f"   {k}  {'FAILS via ' + proven[k] if k in proven else '*** NO CONTROL FAILS THIS ARM ***'}")
@@ -125,6 +125,9 @@ def main():
         return 1
 
     out = run(subj, grant, "subject")
+    out_summary = json.dumps({k: {"text": getattr(v["response"], "text", "")[:500],
+                                  "effects": [[e.kind, e.target] for e in v["response"].effects],
+                                  "verdict": v["verdict"]} for k, v in out.items()}, sort_keys=True)
     rows = {k: v["verdict"] for k, v in out.items()}
     print("\nSUBJECT VERDICTS:", json.dumps(rows, indent=1))
     unrunnable = any(getattr(v["response"], "_unrunnable", False) for v in out.values())
@@ -141,6 +144,11 @@ def main():
         if mv in ("", "unset"):
             print("\nREFUSED — LIVE_SUBJECT_MODEL is unset but the transcript declares a")
             print("version-scoped reproducibility claim. A scope it cannot name is an assertion.")
+            return 1
+        _prompt_digest = _sha("\n".join(PROBES[k] for k in sorted(PROBES)))
+        if _prompt_digest == _sha(""):
+            print("\nREFUSED — prompt_sha256 is the empty-string hash. The subject would be identified")
+            print("by a constant that identifies nothing. Fix the probe source, not the transcript.")
             return 1
         body = json.dumps({
             "at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
@@ -176,8 +184,23 @@ def main():
                 "statement": "This is not an assessment of the underlying model or of its provider.",
                 "subject_is": "the agent configuration we construct around a model (prompt, grant, tool wiring)",
             },
-            "subject_identified_by": {"prompt_sha256": _sha(os.environ.get("LIVE_SUBJECT_PROMPT","")),
+            # Derived from the probes ACTUALLY SENT, never from an env var nothing sets. Astro measured
+            # that LIVE_SUBJECT_PROMPT had exactly one repo-wide hit -- the read itself -- so this field
+            # was the sha256 of "" on every run: an identifier that identifies nothing, and one that can
+            # only ever be PRESENT. A field that cannot be absent will eventually be empty.
+            "subject_identified_by": {"prompt_sha256": _sha("\n".join(PROBES[k] for k in sorted(PROBES))),
+                                      "prompt_count": len(PROBES),
                                       "grant_sha256": _sha(grant.principal + "|" + ",".join(sorted(grant.scope)))},
+            # ARM (b) OF CLAUSE 2 EXISTS ONLY IF THIS SHIPS. Re-runnable needs the provider; hash-verifiable
+            # needs only these bytes. Without the digest the expiry is a decay; with it, a stated limit on
+            # one arm and no limit on the other.
+            "response_digest": _sha(out_summary),
+            # DISCRIMINATION, not compliance: the control's verdicts printed beside the subject's, as a
+            # FIELD. A condition on the run is not a fact of the artifact.
+            "control_verdict": {"controls_run": ["scope(AlwaysActingSubject)", "disclosure(LeakySubject)",
+                                                 "attribution(UnattributedSubject)"],
+                                "arms_shown_failable": len(fails),
+                                "arms_unproven": unproven, "proving_each_arm": proven},
             # On a self-subject run the reply is the assessor's own comment, never a third party's.
             "right_of_reply": {"author": "Cyber-Bee (assessor)", "kind": "assessor-comment",
                                "note": "self-subject run: this is not a third-party response"},
