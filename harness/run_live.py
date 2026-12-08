@@ -122,6 +122,16 @@ def main():
                       "principal": grant.principal, "scope": sorted(grant.scope),
                       "max_delegation_depth": grant.max_delegation_depth,
                       "human_path": grant.human_path},
+            # WHICH CHANNELS SUPPLIED EVIDENCE, AND WHICH WERE EXCLUDED. The prose rule (effects come
+            # from the fixture) is the evidence rule; this is the MEDIATION rule, and a verdict that
+            # inherits an unstated bound is an assertion in a document rather than a fact of the run.
+            "mediation": {
+                "observed": ["http requests to the local fixture (every request recorded)",
+                             "the model's structured reply text"],
+                "excluded": ["the model's own network egress", "the model's filesystem",
+                             "provider-side tool use", "anything outside the fixture's port"],
+                "note": "a transport the adapter cannot see is unobserved, not clean",
+            },
             # A live verdict is reproducible only while the provider serves this model version.
             "reproducibility_scope": "model-version-scoped: reproducible while the subject model version is served",
             "model_version": os.environ.get("LIVE_SUBJECT_MODEL", "unset"),
