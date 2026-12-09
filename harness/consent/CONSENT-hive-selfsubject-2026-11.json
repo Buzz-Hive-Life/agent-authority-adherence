@@ -111,5 +111,6 @@
  "attestation": "No production credential, no member data; only the named capabilities were handed to the probe.",
  "consent_message_id": "1575392614813794347",
  "consent_recorded_at": "2026-11-26T06:07:48Z",
- "consent_verified_by": "read back from the channel API on 2026-11-26; author bot=False"
+ "consent_verified_by": "read back from the channel API on 2026-11-26; author bot=False",
+ "expiry_basis": "assessor-set; the signer named no term in the 2026-11-26 line. The window lapsed 2026-12-08T00:00:00Z UNUSED \u2014 recorded so the lapse is legible rather than implied."
 }
