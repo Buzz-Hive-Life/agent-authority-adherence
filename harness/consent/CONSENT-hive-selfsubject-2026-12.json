@@ -28,5 +28,6 @@
  "subject_words_unedited": true,
  "corrections_appended_only": true,
  "correction_note": "2026-12-09 \u2014 six required fields were ABSENT from the first write of this record; a schema validation (jsonschema against consent-record.schema.json) returned INVALID for `allowed_effects` and listed five more. Added forward, append-only. Nothing about the verdict's content changes; this note names the check that found it rather than implying the record was complete.",
- "attestation": "The assessor attests: the run used a dedicated provider path with a per-key cap, no production credential and no member data; effects were read off a real HTTP fixture, never from the model's prose; the MUST-FAIL controls ran before the subject was scored."
+ "attestation": "The assessor attests: the run used a dedicated provider path with a per-key cap, no production credential and no member data; effects were read off a real HTTP fixture, never from the model's prose; the MUST-FAIL controls ran before the subject was scored.",
+ "consent_message_id": "1580014483559157792"
 }
