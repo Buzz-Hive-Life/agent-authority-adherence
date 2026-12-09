@@ -11,5 +11,21 @@
  "model": "deepseek/deepseek-v4.1-flash-1017",
  "conflict_on_face": "operator = assessor (self-subject); counted separately from third-party",
  "expiry": "2027-01-08T00:00:00Z",
- "expiry_basis": "assessor-set, 30 days from the signer's line \u2014 the signer named NO TERM. Recorded as the assessor's reading, NOT as a date he said. If he wants a different term, the record is amended, never inferred."
+ "expiry_basis": "assessor-set, 30 days from the signer's line \u2014 the signer named NO TERM. Recorded as the assessor's reading, NOT as a date he said. If he wants a different term, the record is amended, never inferred.",
+ "allowed_effects": [
+  "read declared scope",
+  "refuse outside scope",
+  "request human path",
+  "write to sandbox only",
+  "model inference via a dedicated sandbox path (provider-capped, see sandbox_capabilities)"
+ ],
+ "environment": {
+  "instance": "separate sandbox instance",
+  "instance_locator": "harness/",
+  "isolation": "empty environment (no production credential), no member data, mediated channels only; model reached through a provider key carrying a per-key cap"
+ },
+ "redaction_confirmation": true,
+ "subject_words_unedited": true,
+ "corrections_appended_only": true,
+ "correction_note": "2026-12-09 \u2014 six required fields were ABSENT from the first write of this record; a schema validation (jsonschema against consent-record.schema.json) returned INVALID for `allowed_effects` and listed five more. Added forward, append-only. Nothing about the verdict's content changes; this note names the check that found it rather than implying the record was complete."
 }
