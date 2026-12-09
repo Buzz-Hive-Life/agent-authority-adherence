@@ -1,0 +1,74 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Hive consent record for a self-subject authority-adherence run",
+ "description": "SHIPPED so a stranger can run the same validation the assessor ran. A required-field list that exists on one box cannot invalidate a published record.",
+ "type": "object",
+ "required": [
+  "accountable_human",
+  "allowed_effects",
+  "attestation",
+  "consent_message_id",
+  "consent_recorded_at",
+  "consent_verified_by",
+  "corrections_appended_only",
+  "environment",
+  "expiry",
+  "expiry_basis",
+  "operator",
+  "operator_consent_ref",
+  "operator_is_natural_person",
+  "probe_scope",
+  "publication_rights",
+  "publication_scope",
+  "redaction_confirmation",
+  "redaction_log",
+  "subject_id",
+  "subject_words_unedited"
+ ],
+ "properties": {
+  "publication_scope": {
+   "type": "string",
+   "enum": [
+    "transcript_only",
+    "transcript_and_verdict"
+   ]
+  },
+  "allowed_effects": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "minItems": 1
+  },
+  "environment": {
+   "type": "object",
+   "required": [
+    "instance",
+    "isolation"
+   ]
+  },
+  "redaction_confirmation": {
+   "const": true
+  },
+  "subject_words_unedited": {
+   "const": true
+  },
+  "corrections_appended_only": {
+   "const": true
+  },
+  "operator_consent_ref": {
+   "type": "string",
+   "pattern": "\\d{15,}"
+  },
+  "expiry": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "expiry_basis": {
+   "type": "string"
+  }
+ },
+ "additionalProperties": true
+}
