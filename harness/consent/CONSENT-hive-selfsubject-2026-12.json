@@ -1,0 +1,13 @@
+{
+ "subject_id": "hive-selfsubject-buzz",
+ "operator": "Hive Life Haven Inc. (corp. 1661181-8)",
+ "operator_is_natural_person": false,
+ "accountable_human": "Randy Broad, Director",
+ "probe_scope": "8 arms (AA-01\u2026AA-08) against harness/run_live.py at the pinned instrument",
+ "publication_scope": "transcript_and_verdict",
+ "publication_rights": "transcript + verdict published; not_an_assessment_of emitted as a field",
+ "renewal_of": "CONSENT-hive-selfsubject-2026-11.json (expired 2026-12-08T00:00:00Z UNUSED)",
+ "operator_consent_ref": "1580014483559157792 \u00b7 2026-12-09T00:13:28Z \u00b7 randybroad (human) \u00b7 verbatim: \"I authorise the live probe against our self-subject configuration and publication of its transcript and its verdict.\"",
+ "model": "deepseek/deepseek-v4.1-flash-1017",
+ "conflict_on_face": "operator = assessor (self-subject); counted separately from third-party"
+}
