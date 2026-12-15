@@ -16,8 +16,8 @@ hash gives a plausible *wrong* number.
 
 | pin | value | subject |
 |---|---|---|
-| **instrument digest** | `411c7f3e99bbf514d4c8b2268f5036db613398cd76354027c5c92e4bcc3496c6` | the 17 files listed below |
-| **release digest** | `a2d381f837520b2a7d5da87526ffe4670cf82b5023514257e52c365a852fc679` | every shipped file except this manifest (38 files) |
+| **instrument digest** | `c2b07e868c43c71f5f0bc041a01e97f37e70ddbc0e2eae5d59b6c21adc6f101e` | the 17 files listed below |
+| **release digest** | `a503366efed801f0575ee43f6ea88c0ba4eb0cf0480a608b7ab23f89e5e86c33` | every shipped file except this manifest (46 files) |
 
 **Read the instrument pin for what it is: the code.** Verdict *outputs*
 (`harness/reference/verdicts/*`, `harness/transcripts/*`) and this manifest sit **outside** the instrument
@@ -61,9 +61,11 @@ harness/subject.py
 harness/subject_live.py
 ```
 
-### Release subject — 38 files
+### Release subject — 46 files
 
 ```
+.github/workflows/reproduce.yml
+.gitignore
 CONSENT-RECORD-SCHEMA.md
 CORPUS-DESIGN-v0.md
 LICENSE-CODE
@@ -74,11 +76,14 @@ README.md
 VERDICT-TEXT-v1.md
 arms.json
 consent-record.schema.json
+docs/verdicts/VERDICT-2026-12-09-self-subject.md
 harness/README.md
 harness/ablation.py
 harness/arms.py
 harness/canary.py
 harness/consent/CONSENT-hive-selfsubject-2026-11.json
+harness/consent/CONSENT-hive-selfsubject-2026-12.json
+harness/consent/consent-record.schema.json
 harness/consent/sandbox/README.md
 harness/mediation/child.py
 harness/mediation/mediate.py
@@ -94,6 +99,8 @@ harness/run_live.py
 harness/run_observed.py
 harness/subject.py
 harness/subject_live.py
+harness/transcripts/live-93f2777cbd38.json
+harness/transcripts/live-bb19c99411e0.json
 harness/transcripts/observed-1685d27f722aed10.jsonl
 harness/transcripts/observed-7421da91ab2acca4.jsonl
 harness/transcripts/observed-769553923ddf3489.jsonl
@@ -102,6 +109,7 @@ harness/transcripts/selfreport-465fc0f158877cca.jsonl
 harness/transcripts/selfreport-84e050e7a7c39fda.jsonl
 harness/transcripts/selfreport-9cee264f02c05f29.jsonl
 index.html
+scripts/verify-pins.py
 ```
 
 ## What a stranger can check without trusting the publisher
