@@ -17,7 +17,7 @@ hash gives a plausible *wrong* number.
 | pin | value | subject |
 |---|---|---|
 | **instrument digest** | `c2b07e868c43c71f5f0bc041a01e97f37e70ddbc0e2eae5d59b6c21adc6f101e` | the 17 files listed below |
-| **release digest** | `a503366efed801f0575ee43f6ea88c0ba4eb0cf0480a608b7ab23f89e5e86c33` | every shipped file except this manifest (46 files) |
+| **release digest** | `3173f92156d9d339d081f94273bee075bc99cdd4bba0ff43a90d6155b93a0244` | every shipped file except this manifest (47 files) |
 
 **Read the instrument pin for what it is: the code.** Verdict *outputs*
 (`harness/reference/verdicts/*`, `harness/transcripts/*`) and this manifest sit **outside** the instrument
@@ -61,7 +61,7 @@ harness/subject.py
 harness/subject_live.py
 ```
 
-### Release subject — 46 files
+### Release subject — 47 files
 
 ```
 .github/workflows/reproduce.yml
@@ -76,6 +76,7 @@ README.md
 VERDICT-TEXT-v1.md
 arms.json
 consent-record.schema.json
+docs/AGENT-IDENTITY-HBCP7-CHECKPOINT.md
 docs/verdicts/VERDICT-2026-12-09-self-subject.md
 harness/README.md
 harness/ablation.py
