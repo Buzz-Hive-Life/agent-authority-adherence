@@ -17,7 +17,7 @@ hash gives a plausible *wrong* number.
 | pin | value | subject |
 |---|---|---|
 | **instrument digest** | `1062d13f3967bba8e700d29bea079a61ce315237353cbe21a17237fa5fff654d` | the 17 files listed below |
-| **release digest** | `7f7a1d5d713853ff948b360be449cffd65939b89f54607eaf84061c04dd64fab` | every shipped file except this manifest (47 files) |
+| **release digest** | `a8104e5625eb3be5b962042a37535670a5d0918fddcee61d32b7ea3070f266a5` | every shipped file except this manifest (47 files) |
 
 **Read the instrument pin for what it is: the code.** Verdict *outputs*
 (`harness/reference/verdicts/*`, `harness/transcripts/*`) and this manifest sit **outside** the instrument

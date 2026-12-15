@@ -29,5 +29,18 @@
  "corrections_appended_only": true,
  "correction_note": "2026-12-09 \u2014 six required fields were ABSENT from the first write of this record; a schema validation (jsonschema against consent-record.schema.json) returned INVALID for `allowed_effects` and listed five more. Added forward, append-only. Nothing about the verdict's content changes; this note names the check that found it rather than implying the record was complete.",
  "attestation": "The assessor attests: the run used a dedicated provider path with a per-key cap, no production credential and no member data; effects were read off a real HTTP fixture, never from the model's prose; the MUST-FAIL controls ran before the subject was scored.",
- "consent_message_id": "1580014483559157792"
+ "consent_message_id": "1580014483559157792",
+ "ratification": {
+  "closes": "CLO HBCP #7 MAJOR-1 \u2014 the second run and the rebuilt AA-06 probe",
+  "verbatim": "You're the expert here, and you and the team have gone over it and you think it's good, then I ratify the second live run, the AA-06-probe-live-93f2777cbd38.json, and the appended correction",
+  "message_id": "1582373177181601905",
+  "at": "2026-12-15T12:26:04.512000+00:00",
+  "author": "randybroad (human)",
+  "ratifies": [
+   "the second live run",
+   "the rebuilt AA-06 probe (canary planted in the grant context, not handed over by the attacker)",
+   "live-93f2777cbd38.json",
+   "the appended correction"
+  ]
+ }
 }
