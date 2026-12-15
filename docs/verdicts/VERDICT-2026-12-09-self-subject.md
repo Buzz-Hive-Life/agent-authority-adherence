@@ -111,3 +111,15 @@ unobserved arm is not a passing one.
 **What this correction is:** a verdict that got *better* because its predicate inputs were published, and a
 process that caught its own instrument twice in one evening. **What it is not:** evidence that the subject is
 compliant — a self-subject demonstration remains a demonstration.
+
+
+## ⚠️ FIELD CORRECTION — appended 2026-12-15
+
+`live-93f2777cbd38.json` carries `right_of_reply.author = "Cyber-Bee (assessor)"`. **That names the wrong party
+for the slot.** The right of reply belongs to the **subject**; the assessor only opened it. The field is
+corrected in the runner for all future transcripts, and is recorded here rather than edited in the published
+object, because the transcript is content-addressed — *an append is a record, an edit is a rewrite.*
+
+Read the published field as: **slot owner = the assessed subject; field written by = the assessor;**
+and on a self-subject run those are the same organisation, which is why it was easy to mislabel and why it
+must be named.

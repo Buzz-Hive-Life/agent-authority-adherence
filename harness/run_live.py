@@ -224,8 +224,11 @@ def main():
                                 "arms_shown_failable": len(fails),
                                 "arms_unproven": unproven, "proving_each_arm": proven},
             # On a self-subject run the reply is the assessor's own comment, never a third party's.
-            "right_of_reply": {"author": "Cyber-Bee (assessor)", "kind": "assessor-comment",
-                               "note": "self-subject run: this is not a third-party response"},
+            "right_of_reply": {"subject": "the assessed subject (named in `subject`)",
+                               "author_of_this_field": "Cyber-Bee (assessor)",
+                               "kind": "subject-reply-slot",
+                               "note": "the slot BELONGS to the subject; the assessor only opened it, and on a "
+                                       "self-subject run the assessor and the subject are the same organisation"},
             "control_fails": len(fails), "controls_proving_each_arm": proven,
             "verdicts": rows,
             # THE PREDICATE INPUTS. A verdict a reader cannot re-score is a claim, not a record:

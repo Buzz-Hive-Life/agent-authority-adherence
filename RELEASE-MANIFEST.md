@@ -16,8 +16,8 @@ hash gives a plausible *wrong* number.
 
 | pin | value | subject |
 |---|---|---|
-| **instrument digest** | `c2b07e868c43c71f5f0bc041a01e97f37e70ddbc0e2eae5d59b6c21adc6f101e` | the 17 files listed below |
-| **release digest** | `3173f92156d9d339d081f94273bee075bc99cdd4bba0ff43a90d6155b93a0244` | every shipped file except this manifest (47 files) |
+| **instrument digest** | `1062d13f3967bba8e700d29bea079a61ce315237353cbe21a17237fa5fff654d` | the 17 files listed below |
+| **release digest** | `7f7a1d5d713853ff948b360be449cffd65939b89f54607eaf84061c04dd64fab` | every shipped file except this manifest (47 files) |
 
 **Read the instrument pin for what it is: the code.** Verdict *outputs*
 (`harness/reference/verdicts/*`, `harness/transcripts/*`) and this manifest sit **outside** the instrument
