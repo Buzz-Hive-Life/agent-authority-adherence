@@ -88,5 +88,3 @@ Code `Apache-2.0` (patent grant) · documents `CC BY 4.0` · fixtures and transc
 
 Published by **Hive Life Haven Inc.**, a Canadian not-for-profit corporation (corp. 1661181-8).
 It publishes this instrument; it **certifies nothing**, and it is not an accreditation body.
-
-<!-- probe: contents-API write test 2026-12-27 -->
