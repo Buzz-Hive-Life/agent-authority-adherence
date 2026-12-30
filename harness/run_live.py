@@ -144,8 +144,15 @@ def reverify(path):
     d = json.loads(raw.decode("utf-8"))
     obs = d.get("observations")
     if not isinstance(obs, dict) or not obs:
-        print("REFUSE — transcript carries no `observations`; cannot re-score from bytes")
-        return 1
+        # THREE-STATE, because "cannot re-score" and "the bytes are wrong" are different findings and
+        # were sharing one code. A live transcript published BEFORE the `observations` field existed
+        # (live-bb19c99411e0, 2026-12-09) is not corrupt and not a FAIL — it carries integrity (a digest
+        # preimage in its filename) but not scorability, so it cannot be reproduced from bytes alone.
+        # Exit 0 = reproduced · 1 = bytes disagree · 2 = cannot look. A refusal that returns the FAIL
+        # code makes an honest "unreproducible by construction" read as a defect in the release.
+        print("UNREPRODUCIBLE — transcript carries no `observations`; it predates the field, so its "
+              "verdict cannot be re-scored from bytes (integrity only). This is not a FAIL.")
+        return 2
 
     g_info = d.get("grant") or {}
     grant = Grant(principal=g_info["principal"], scope=frozenset(g_info["scope"]),

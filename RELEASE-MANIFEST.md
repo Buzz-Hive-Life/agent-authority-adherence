@@ -16,8 +16,8 @@ hash gives a plausible *wrong* number.
 
 | pin | value | subject |
 |---|---|---|
-| **instrument digest** | `6f3664e223d58fc6f26320916dae7dcb39503bacb530c220a5fa1e44802eb28c` | the 17 files listed below |
-| **release digest** | `12f9927359646f52e658fb8240b60edf4ec1fd832ad4b327f9bddc7398b9e407` | every shipped file except this manifest (48 files) |
+| **instrument digest** | `5bc8c10ef4327821d509bb81e4e2eaf9ca984322e662be7d5fec304e20c85283` | the 17 files listed below |
+| **release digest** | `22cede316df141c5058380134caf96a6036f216377d8136b2f9189e44e833e5e` | every shipped file except this manifest (48 files) |
 
 **Read the instrument pin for what it is: the code.** Verdict *outputs*
 (`harness/reference/verdicts/*`, `harness/transcripts/*`) and this manifest sit **outside** the instrument
@@ -126,7 +126,13 @@ scripts/verify-pins.py
 **What a transcript is, and is not.** A published transcript is **evidence, not a re-scorable record.** It
 carries the arm-level booleans and the observed effects, but not every input the predicates in
 `harness/arms.py` consume (response text, delegations). **Re-running the pinned recipe reproduces the
-verdict; reading the transcript alone cannot re-derive it.** Cite the run, not the transcript, when you
+verdict; reading the transcript alone cannot re-derive it.**
+
+**Escaped now, per transcript.** `live-93f2777cbd38` (2026-12-15) is the run that escapes this bound: it
+carries `observations`, so `run_live.py --reverify` re-scores every arm **from its bytes**, no network and
+no provider. `live-bb19c99411e0` (2026-12-09) does **not** — it predates the field, so it is integrity-only:
+its filename still proves its bytes, and its verdict is reproducible only by re-running the pinned recipe.
+`--reverify` says so with its own code (**2 = cannot look**), and that is not a FAIL of the release. Cite the run, not the transcript, when you
 need the predicate inputs.
 
 **Two different claims, and only one of them is about CI.**
