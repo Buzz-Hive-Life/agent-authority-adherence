@@ -29,6 +29,8 @@ jobs:
           python3 harness/ablation.py
           python3 harness/mediation/mediate.py
           python3 harness/reference/verdict.py
+          python3 harness/run_live.py --dry-run
+          python3 harness/run_live.py --reverify harness/transcripts/live-93f2777cbd38.json
 
       - name: recompute both pins from the manifest's own algorithm
         run: |
